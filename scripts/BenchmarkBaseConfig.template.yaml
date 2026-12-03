@@ -1,0 +1,251 @@
+# TABASCO-ML Benchmark Configuration Template
+#
+# Copy this file to BenchmarkBaseConfig.yaml and fill in all paths for your
+# environment. The file is not tracked in git because it contains local paths.
+#
+# See README.md "Data sources" and "External tools" sections for details on
+# what each path requires.
+
+datasets_directory: ""
+
+general_configuration:
+  # PostgreSQL .ini file for ChEMBL database access
+  chembl_db_config: ""
+  # Directory containing StrAcTable_filtered.csv and StrAcTableT_filtered.csv
+  stractable_data_path: ""
+  # Root directory for JAMDA docking results
+  docking_base_path: ""
+  # PDB mirror root (expects <pdb_mirror>/pdb/pdbXXXX.ent.gz)
+  pdb_mirror: ""
+  # PDBBind root (expects refined_2020/, general_2020/, casf_2016/coreset/)
+  pdbbind_path: ""
+  # Sanofi external datasets (expects <path>/FXa/data.sdf, etc.)
+  sanofi_datasets_path: ""
+  # Roche external datasets (expects <path>/pde10a/data.csv and structures/)
+  roche_datasets_path: ""
+
+  tools:
+    siena:
+      executable_path: ""
+      database_path: ""
+    jamda:
+      preprocessor_path: ""
+      docker_path: ""
+      tar_path: ""
+      unzipped_folder_name: "JAMDA_1.2.0"
+    ligand_extractor:
+      executable_path: ""
+    unicon:
+      executable_path: ""
+      smiles_path: ""
+    ligand_matching_file: ""
+
+simple_set_size: 500
+
+datasets_information:
+  external_test_datasets:
+    - FXa
+    - Renin
+    - PPARd
+    - MMP38
+    - PDE10a
+
+cluster_configurations:
+  base_cluster_options:
+    temporary_directory_base: ""
+    email: ""
+    bashrc_path: ""
+    default_queues: ""
+    default_parallelism: 50
+    os: ""
+  siena:
+    jobname: "Siena"
+    allow_cuda: false
+    parallelism: 10
+    logdir: ""
+  jamda_pre:
+    jobname: "JamdaPre"
+    allow_cuda: false
+    parallelism: 50
+    logdir: ""
+  jamda_dock:
+    jobname: "JamdaDock"
+    allow_cuda: false
+    parallelism: 50
+    logdir: ""
+  jamda_init:
+    jobname: "JamdaInit"
+    allow_cuda: false
+    parallelism: 30
+    logdir: ""
+  similarity:
+    jobname: "similarity"
+    allow_cuda: false
+    parallelism: 100
+    logdir: ""
+  ExtLig:
+    jobname: "ExtLig"
+    allow_cuda: false
+    parallelism: 100
+    logdir: ""
+  unicon:
+    jobname: "unicon"
+    allow_cuda: false
+    parallelism: 100
+    logdir: ""
+  fix_structure:
+    jobname: "PocRes"
+    allow_cuda: false
+    parallelism: 50
+    logdir: ""
+  close_contact:
+    jobname: "CC"
+    allow_cuda: false
+    parallelism: 30
+    logdir: ""
+  chembl:
+    jobname: "chembl"
+    allow_cuda: false
+    parallelism: 30
+    logdir: ""
+  plot_config:
+    jobname: "dataset_plot"
+    allow_cuda: false
+    parallelism: 10
+    logdir: ""
+
+basic_benchmark_configuration:
+  protein_quality:
+    resolution:
+      upper_bound:
+        training: 4.0
+        test: 2.5
+    dpi:
+      upper_bound:
+        test: 0.42
+    rFactor:
+      upper_bound:
+        test: 0.42
+    rFree:
+      upper_bound:
+        test: 0.42
+    EDIAm:
+      lower_bound:
+        training: 0.4
+
+  ligand_properties:
+    heavy_atoms:
+      lower_bound:
+        training: 8
+        test: 10
+      upper_bound:
+        training: 80
+        test: 50
+    elements:
+      valid_values:
+        training:
+          - H
+          - C
+          - N
+          - O
+          - F
+          - P
+          - S
+          - Cl
+          - Br
+          - I
+          - B
+
+  matching_confidence:
+    valid_values:
+      - standard inchi-key matches
+      - canonical smiles with chiral information annotated
+
+  active_site_mutations:
+    upper_bound:
+      training: 0
+
+  chembl_quality_parameters:
+    valid_target_types:
+      - SINGLE PROTEIN
+      - PROTEIN COMPLEX
+
+    validity_comment:
+      valid_values:
+        training:
+          - Manually validated
+          - NaN
+
+    chembl_matching_confidence:
+      valid_values:
+        training:
+          - 9
+          - 7
+
+    potential_duplicate:
+      valid_values:
+        training:
+          - 0
+          - NaN
+
+    activity_type:
+      valid_values:
+        training:
+          - Kd
+          - Ki
+          - IC50
+          - EC50
+          - Activity
+          - Inhibition
+        test:
+          - Kd
+          - Ki
+          - IC50
+
+    assay_type:
+      valid_values:
+        training:
+          - B
+
+    assay_category:
+      valid_values:
+        test:
+          - confirmatory
+          - NaN
+
+    assay_ontology:
+      valid_values:
+        training:
+          - single protein format
+          - protein complex format
+          - protein format
+          - biochemical format
+          - NaN
+
+  docking_parameters:
+    docking_similarity:
+      lower_bound:
+        training: 0.35
+        test: 0.5
+
+    close_contact_threshold:
+      lower_bound:
+        training: 4.5
+
+  contradiction_analysis:
+    direct_removal:
+      upper_bound:
+        training: 10
+        test: 5
+
+  time_split_post: 2020
+
+  activity_contraction: median
+  simple_set_size: 500
+
+  mapped_activity_field:
+    FXa: pKi
+    Renin: pIC50
+    PPARd: pEC50
+    MMP38: pIC50
+    PDE10A: pIC50
