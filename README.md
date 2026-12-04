@@ -14,7 +14,7 @@ If you use this benchmark or create any variations using this code, please cite
 our preprint:
 
 > Harren, T., et al. *TABASCO-ML: Affinity Prediction Benchmark Dataset for
-> Machine-Learning Scoring Functions*. ([https://doi.org/10.26434/chemrxiv.15013332/v1]( 10.26434/chemrxiv.15013332/v1)).
+> Machine-Learning Scoring Functions*. ([https://doi.org/10.26434/chemrxiv.15013332/v1](https://doi.org/10.26434/chemrxiv.15013332/v1)).
 
 ## Data sources and references
 
